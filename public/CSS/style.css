@@ -1,0 +1,116 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
+}
+
+.nav-link {
+  color: black !important;
+}
+
+/* footer */
+
+.f_info_links a {
+  text-decoration: none;
+  color: black;
+}
+
+.f_info_links a:hover {
+  text-decoration: underline;
+}
+
+.f_info {
+  flex: 1;
+  height: 8rem;
+  gap: 20px;
+  background-color: rgb(238, 238, 238);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* cart */
+
+.card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  /* width: 25rem !important; */
+  height: 15rem !important;
+}
+
+/* cart effect */
+
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: white;
+}
+
+.anchor {
+  text-decoration: none;
+}
+
+/* New  */
+
+.color_btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* Show Indivisual Cart */
+
+.show_image {
+  height: 35vh !important;
+  width: 50vw !important;
+}
+
+/* review styling */
+
+.individual {
+  border: 1px solid black !important;
+  border-radius: 5px !important;
+}
+
+/* flash.ejs */
+
+.re {
+  width: 30px;
+  height: 30px;
+}
+
+.re-aleart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

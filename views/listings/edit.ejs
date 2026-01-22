@@ -1,0 +1,87 @@
+<% layout("/layout/boilerplate") -%>
+
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h1>Edit form</h1>
+      <form
+        method="POST"
+        action="/listings/<%= mongoDB._id %>?_method=PUT"
+        enctype="multipart/form-data"
+      >
+        <div class="md-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            name="listing[title]"
+            placeholder="enter title"
+            value="<%= mongoDB.title %>"
+            class="form-control"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            name="listing[description]"
+            placeholder="type description"
+            class="form-control"
+          >
+<%= mongoDB.description %></textarea
+          >
+        </div>
+
+        <div class="mb-3">
+          <img src="<%= original %>" alt="" srcset="" />
+        </div>
+
+        <div class="md-3">
+          <label for="image" class="form-label">Upload new image</label>
+          <input
+            type="file"
+            name="listing[image]"
+            placeholder="enter image URL/Link"
+            value="<%= mongoDB.image.url%>"
+            class="form-control"
+          />
+        </div>
+
+        <div class="row">
+          <div class="md-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input
+              type="number"
+              name="listing[price]"
+              placeholder="enter price"
+              value="<%= mongoDB.price %>"
+              class="form-control"
+            />
+          </div>
+          <div class="md-3 col-md-8">
+            <label for="Contry" class="form-label">Contry</label>
+            <input
+              type="text"
+              name="listing[country]"
+              placeholder="enter country"
+              value="<%= mongoDB.country %>"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div class="md-3">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            name="listing[location]"
+            placeholder="enter location"
+            value="<%= mongoDB.location %>"
+            class="form-control"
+          />
+        </div>
+        <br />
+        <button class="btn btn-dark color_btn">Submit</button>
+      </form>
+    </div>
+  </div>
+</body>

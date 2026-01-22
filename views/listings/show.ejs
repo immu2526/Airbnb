@@ -1,0 +1,142 @@
+<% layout("/layout/boilerplate") %>
+
+<body>
+  <div class="row">
+    <div class="col-lg-6 offset-md-2">
+      <h3><%= mongoDB.title %></h3>
+    </div>
+  </div>
+
+  <div class="card col-12 col-md-6 offset-md-2" style="width: 18rem">
+    <img
+      src="<%= mongoDB.image.url %>"
+      class="card-img-top show_image"
+      alt="..."
+    />
+    <div class="card-body">
+      <p class="card-text">
+        <b>Owner by:- <%= mongoDB.owner.username %></b>
+        <br />
+        <%= mongoDB.description %>
+        <br />
+        &#8377; <%= mongoDB.price.toLocaleString('EN-IN') %> <br />
+        <%= mongoDB.location %> <br />
+        <%= mongoDB.country %>
+      </p>
+    </div>
+    <% if(currUser._id.equals(mongoDB.owner._id)){ %>
+
+    <form method="GET" action="/listings/<%= mongoDB._id %>/edit">
+      <button class="btn btn-dark color_btn">Edit</button>
+    </form>
+    <br />
+    <form method="POST" action="/listings/<%= mongoDB._id %>?_method=DELETE">
+      <button class="btn btn-dark color_btn2">Delete</button>
+    </form>
+
+    <% } %>
+  </div>
+  <!--  -->
+  <div class="row">
+    <hr />
+    <% if(currUser){ %>
+    <form
+      method="POST"
+      action="/listings/<%= mongoDB._id %>/reviews"
+      class="col-5 needs-validation"
+      novalidate
+    >
+      <h2>Review Rating <span style="color: yellow">&#9733;</span></h2>
+      <div class="col-6">
+        <fieldset class="starability-slot">
+          <legend>First rating:</legend>
+          <input
+            type="radio"
+            id="no-rate"
+            class="input-no-rate"
+            name="Review[rating]"
+            value="0"
+            checked
+            aria-label="No rating."
+          />
+          <input
+            type="radio"
+            id="first-rate1"
+            name="Review[rating]"
+            value="1"
+          />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input
+            type="radio"
+            id="first-rate2"
+            name="Review[rating]"
+            value="2"
+          />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input
+            type="radio"
+            id="first-rate3"
+            name="Review[rating]"
+            value="3"
+          />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input
+            type="radio"
+            id="first-rate4"
+            name="Review[rating]"
+            value="4"
+          />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input
+            type="radio"
+            id="first-rate5"
+            name="Review[rating]"
+            value="5"
+          />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+      </div>
+      <label for="com" class="form-label">Comment</label>
+      <textarea
+        class="form-control"
+        id="com"
+        name="Review[Comment]"
+        required
+        rows="4"
+        cols="50"
+      ></textarea>
+      <div class="invalid-feedback">Please enter the Comment</div>
+      <br />
+      <button class="btn btn-success">Submit</button>
+      <br />
+      <br />
+    </form>
+    <% } %>
+    <hr />
+
+    <div class="row">
+      <% mongoDB.reviews.map((val)=>{ %>
+
+      <div class="card" style="width: 18rem">
+        <div class="card-body individual">
+          <h4 class="card-title">@<%= val.author.username %></h4>
+          <p class="card-title"><%= val.Comment %></p>
+          <p class="starability-result" data-rating="<%= val.rating %>">
+            Rated: 3 stars
+          </p>
+          <form
+            method="post"
+            action="/listings/<%= mongoDB._id %>/reviews/<%= val._id %>?_method=DELETE"
+          >
+            <button class="btn btn-dark">Delete</button>
+          </form>
+        </div>
+      </div>
+
+      <% }) %>
+    </div>
+  </div>
+
+  <br /><br />
+  <!-- <h1>show mongoose</h1> -->
+</body>
